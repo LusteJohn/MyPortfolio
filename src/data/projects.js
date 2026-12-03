@@ -317,6 +317,26 @@ const projectList = [
     status: 'local',
     platform: 'web',
     role: 'Solo'
+  },
+  {
+    id: 'gformboard-web',
+    icon: 'fa-solid fa-table-columns',
+    title: 'GFormBoard (Web)',
+    summary: 'Web platform that turns Google Form responses into a customizable task board.',
+    problem: 'Teachers collect quizzes, surveys, and exams through Google Forms, but the built-in response view is basic and identical for every form, so reviewing and grading means exporting to spreadsheets.',
+    solution: 'Built a platform where teachers sign in with Google, pick their forms, and review responses as a Kanban board, a table, or charts, with a saved layout and review workflow for each form.',
+    architecture: 'Vue 3 provides the web interface, Firebase Authentication handles Google sign-in, and Firebase Hosting serves the app. Cloud Firestore stores only the review layer (layouts, statuses, scores, notes), while form questions and responses are fetched live from the Google Forms, Drive, and Picker APIs.',
+    offlineBehavior: 'The app needs a connection, since responses are fetched live from Google and reviews are saved to Firestore. The web shell can be cached for repeat visits.',
+    results: 'A working UI prototype with a forms dashboard, board, table, insights, per-form customization, and a response review panel, plus a Firebase service layer and Firestore security rules.',
+    outcome: 'A teacher-side review dashboard that adapts to any Google Form and keeps student answers in Google rather than copying them to a database.',
+    challenge: 'Every form has different questions, and the Google Forms API cannot list forms or push new responses, so layouts are mapped per form using question IDs, forms are chosen through the Picker, and responses are refreshed on demand.',
+    timeline: '2026 · Personal prototype',
+    context: ['Personal project'],
+    tools: ['Vue.js', 'Firebase', 'Firestore', 'Google Forms API'],
+    status: 'local',
+    platform: 'web',
+    role: 'Solo',
+    images: 'gform'
   }
 ]
 
