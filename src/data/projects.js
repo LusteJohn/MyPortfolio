@@ -337,6 +337,29 @@ const projectList = [
     platform: 'web',
     role: 'Solo',
     images: 'gform'
+  },
+  {
+    "id": "mytindahanapp",
+    "icon": "fa-solid fa-store",
+    "title": "MyTindahanApp",
+    "summary": "A mobile store-management app for the sari-sari store, combining product inventory, sales, customers, groups, and utang (debts) on an on-device SQLite database.",
+    "problem": "Store owners and staff needed one app to manage products, sales, customers, groups, and utang (debts) without a server.",
+    "solution": "Expo/React Native UI over a local SQLite backend with clean layers (models, services, controllers, routes); includes product images (capture/upload), atomic sale checkout with stock deduction, and customer debt modes (individual, shared, common, partial payments).",
+    "architecture": "React Native renders the mobile experience, expo-sqlite stores data on-device, and Expo supports cross-platform builds.",
+    "offlineBehavior": "Data is stored locally on-device so the app works without a continuous connection.",
+    "results": "One app that manages products, sales, customers, groups, and utang together for a sari-sari store.",
+    "outcome": "Products, inventory, sales, customers, groups, and utang are editable and consistent; stock deductions and payment balances update automatically.",
+    "challenge": "Keeping product stock, sale effects, and utang balances consistent across independent tables in a single local database.",
+    "timeline": "2026 · Client delivery",
+    "context": ["Client work"],
+    "tools": ["React Native", "SQLite", "Expo"],
+    "status": "shipped",
+    "platform": "mobile",
+    "traits": ["offline-first"],
+    "offline": true,
+    "role": "Client",
+    "year": 2026,
+    "images": "mytindahanapp"
   }
 ]
 
