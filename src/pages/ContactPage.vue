@@ -6,6 +6,7 @@ import ContactHeroIllustration from '../components/contact/ContactHeroIllustrati
 import ResumeModal from '../components/common/ResumeModal.vue'
 import { socials } from '../data/social'
 import { CONTACT_EMAIL } from '../data/commands'
+import { CONTACT_AVAILABILITY, CONTACT_RESPONSE_TIME } from '../data/contact'
 </script>
 
 <template>
@@ -15,10 +16,10 @@ import { CONTACT_EMAIL } from '../data/commands'
         <StatusBadge />
         <div class="eyebrow">Contact</div>
         <h1>Let's build something worth noticing.</h1>
-        <p class="sub">Taking on a small number of new engagements this quarter. Send a few details and I'll reply within two business days.</p>
+        <p class="sub">{{ CONTACT_AVAILABILITY }} I typically reply {{ CONTACT_RESPONSE_TIME }}.</p>
         <div class="contact-proof">
           <span><i class="fa-solid fa-bolt"></i> Clear scope first</span>
-          <span><i class="fa-solid fa-clock"></i> 1–2 day reply</span>
+          <span><i class="fa-solid fa-clock"></i> Reply {{ CONTACT_RESPONSE_TIME }}</span>
           <span><i class="fa-solid fa-earth-americas"></i> GMT+8 / remote</span>
         </div>
       </div>
@@ -52,7 +53,7 @@ import { CONTACT_EMAIL } from '../data/commands'
 
       <BentoCard area="availability" icon="fa-regular fa-clock" eyebrow="Availability" :reveal-index="3">
         <h3>Response time</h3>
-        <p>Usually replies within 1 business days. Open to full-time, contract, and fractional work.</p>
+        <p>I typically reply {{ CONTACT_RESPONSE_TIME }}. {{ CONTACT_AVAILABILITY }}</p>
         <div class="illus-frame illus-frame--sm">
           <svg viewBox="0 0 160 100" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
             <!-- clock face -->

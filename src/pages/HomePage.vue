@@ -9,6 +9,7 @@ import { useNavigation } from '../composables/useNavigation'
 import { ref } from 'vue'
 import { credentials } from '../data/credentials-list.js'
 import { services } from '../data/services'
+import { CONTACT_AVAILABILITY } from '../data/contact'
 import { projects } from '../data/projects'
 import { featuredProjects } from '../data/featuredProjects'
 import profileImage from '../assets/images/profile_pixel.webp'
@@ -38,12 +39,11 @@ function openFeatured(p) {
 <template>
   <section id="home">
     <HeroSection />
-    <ToolsMarquee />
 
     <div class="bento bento-home">
       <BentoCard area="projects" icon="fa-solid fa-diagram-project" eyebrow="Projects" :reveal-index="0">
         <h3>Real apps, working offline.</h3>
-        <p>Offline-first web and mobile builds — shipped live, with real databases and local storage behind them.</p>
+        <p>Offline-first web and mobile apps, with real databases and local storage behind them.</p>
         <ul class="shot-list">
           <li v-for="p in featuredProjects" :key="p.id">
             <button type="button" class="shot" @click="openFeatured(p)">
@@ -82,37 +82,6 @@ function openFeatured(p) {
         <h3>Requirements before code.</h3>
         <p>Solo research and system design — ERDs, DFDs, Use Case diagrams, and architecture — before a single feature gets built.</p>
         <div class="tag-row"><span>ERD</span><span>DFD</span><span>Use case</span><span>Class</span><span>Activity</span><span>Component</span><span>Sequence</span><span>State</span><span>Figma</span></div>
-      </BentoCard>
-
-      <BentoCard area="credentials" icon="fa-solid fa-award" eyebrow="Credentials" clickable :reveal-index="3" @click="openCredentials">
-        <h3>Certificates &amp; recognitions</h3>
-        <div class="cred-thumbs">
-          <button
-            v-for="(c, i) in credentialPreview"
-            :key="c.title"
-            type="button"
-            class="cred-thumb"
-            :title="`View ${c.title}`"
-            @click.stop="viewCredential(i)"
-          >
-            <img :src="c.image" :alt="`${c.title} certificate`" loading="lazy">
-            <span class="cred-thumb-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-          </button>
-        </div>
-        <ul class="services-list">
-          <li v-for="(c, i) in credentialPreview" :key="c.title">
-            <button type="button" class="cred-row" @click.stop="viewCredential(i)">
-              <span>{{ c.title }}</span>
-              <span class="cred-issuer">{{ c.issuer }}</span>
-              <i class="fa-solid fa-magnifying-glass-plus cred-row-icon"></i>
-            </button>
-          </li>
-        </ul>
-        <div class="card-more">
-          <button type="button" class="stat-link" @click.stop="openCredentials">
-            View all credentials <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
       </BentoCard>
 
       <BentoCard area="services" icon="fa-solid fa-layer-group" eyebrow="Services" :reveal-index="4">
@@ -155,6 +124,8 @@ function openFeatured(p) {
       </BentoCard>
     </div>
 
+    <ToolsMarquee />
+
     <div class="home-details-grid">
       <section class="b-card now-card" aria-labelledby="now-title">
         <div class="b-icon"><i class="fa-solid fa-sparkles"></i></div>
@@ -163,7 +134,7 @@ function openFeatured(p) {
         <ul class="now-list">
           <li><span>Current focus</span><strong>Offline-first systems that stay useful without a connection.</strong></li>
           <li><span>Currently learning</span><strong>Better product polish, accessibility, and practical AI workflows.</strong></li>
-          <li><span>Available for</span><strong>Freelance web apps, internal tools, and mobile builds.</strong></li>
+          <li><span>Available for</span><strong>{{ CONTACT_AVAILABILITY }}</strong></li>
           <li><span>Latest shipped</span><strong>AgriLearnApp — an offline learning app for organic agriculture.</strong></li>
         </ul>
       </section>
@@ -191,6 +162,44 @@ function openFeatured(p) {
           </li>
         </ol>
       </section>
+
+      <BentoCard
+        icon="fa-solid fa-award"
+        eyebrow="Credentials"
+        clickable
+        class="credentials-detail-card"
+        :reveal-index="6"
+        @click="openCredentials"
+      >
+        <h3>Certificates &amp; recognitions</h3>
+        <div class="cred-thumbs">
+          <button
+            v-for="(c, i) in credentialPreview"
+            :key="c.title"
+            type="button"
+            class="cred-thumb"
+            :title="`View ${c.title}`"
+            @click.stop="viewCredential(i)"
+          >
+            <img :src="c.image" :alt="`${c.title} certificate`" loading="lazy">
+            <span class="cred-thumb-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+        <ul class="services-list">
+          <li v-for="(c, i) in credentialPreview" :key="c.title">
+            <button type="button" class="cred-row" @click.stop="viewCredential(i)">
+              <span>{{ c.title }}</span>
+              <span class="cred-issuer">{{ c.issuer }}</span>
+              <i class="fa-solid fa-magnifying-glass-plus cred-row-icon"></i>
+            </button>
+          </li>
+        </ul>
+        <div class="card-more">
+          <button type="button" class="stat-link" @click.stop="openCredentials">
+            View all credentials <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </BentoCard>
     </div>
 
     <CredentialViewer :items="credentials.credentials" :index="viewing" @close="viewing = null" />

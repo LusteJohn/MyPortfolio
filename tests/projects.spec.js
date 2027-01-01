@@ -5,6 +5,7 @@ import {
   featuredProjectIds,
   MAX_TECH_CHIPS
 } from '../src/data/projects'
+import { commands } from '../src/data/commands'
 
 describe('projects data', () => {
   it('has unique ids', () => {
@@ -56,10 +57,19 @@ describe('projects data', () => {
     }
   })
 
-  it('every project links somewhere (code fallback)', () => {
+  it('only shows project links when an explicit URL is available', () => {
     for (const p of projects) {
-      expect(p.code, `${p.id} code`).toMatch(/^https:\/\//)
+      if (p.code) expect(p.code, `${p.id} code`).toMatch(/^https:\/\//)
       if (p.live) expect(p.live, `${p.id} live`).toMatch(/^https:\/\//)
+    }
+    expect(projects.every((p) => p.code !== 'https://github.com/LusteJohn')).toBe(true)
+  })
+
+  it('command palette social links have real destinations', () => {
+    const links = commands.filter((command) => command.type === 'link')
+    expect(links.length).toBeGreaterThan(0)
+    for (const command of links) {
+      expect(command.target, command.label).toMatch(/^https:\/\//)
     }
   })
 

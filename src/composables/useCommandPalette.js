@@ -23,7 +23,19 @@ export function useCommandPaletteShortcut(onEscape) {
   const resumeEvent = new CustomEvent('resume-open')
 
   function handleKeydown(e) {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return
+    if (e.key === 'Escape') {
+      close()
+      onEscape?.()
+      return
+    }
+
+    if (
+      e.target instanceof HTMLInputElement ||
+      e.target instanceof HTMLTextAreaElement ||
+      e.target instanceof HTMLSelectElement ||
+      e.target instanceof HTMLElement && e.target.isContentEditable
+    ) return
+
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault()
       open()
@@ -38,10 +50,6 @@ export function useCommandPaletteShortcut(onEscape) {
         e.preventDefault()
         open()
       }
-    }
-    if (e.key === 'Escape') {
-      close()
-      onEscape?.()
     }
   }
 

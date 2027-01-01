@@ -4,8 +4,6 @@
  * card footer; `live`/`code` drive the "Live ↗" / "Code ↗" buttons and are
  * rendered only when present.
  */
-const GITHUB_PROFILE = 'https://github.com/LusteJohn'
-
 const projectList = [
   // ---------- Featured ----------
   {
@@ -363,21 +361,13 @@ const projectList = [
   }
 ]
 
-/**
- * Every project links to the GitHub profile by default so the "Code ↗" button
- * always leads somewhere real. Override per project with an explicit `code`
- * (or `live`) URL when you have one.
- */
-export const projects = projectList.map((project) => ({
-  code: GITHUB_PROFILE,
-  ...project
-}))
+export const projects = projectList
 
 /** Cards promoted to the large featured treatment at the top of the page. */
 export const featuredProjectIds = ['agrilearn-app', 'ojt-attendance', 'eggplant-leaf-care-ai']
 
 export const projectStatusMeta = {
-  shipped: { label: 'Live', class: 'is-shipped' },
+  shipped: { label: 'Shipped', class: 'is-shipped' },
   building: { label: 'Building', class: 'is-building' },
   local: { label: 'Local', class: 'is-local' }
 }

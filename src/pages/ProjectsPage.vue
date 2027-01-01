@@ -53,6 +53,8 @@ const regular = computed(() =>
 )
 
 const local = computed(() => sortProjects(projects.filter((p) => p.status === 'local').filter(matches)))
+const matchingCount = computed(() => featured.value.length + regular.value.length + local.value.length)
+const visibleCount = computed(() => featured.value.length + regular.value.length + (localOpen.value ? local.value.length : 0))
 
 /** Per-filter counts so the chips show what's behind them. */
 const counts = computed(() =>
@@ -65,7 +67,7 @@ const counts = computed(() =>
 const summary = computed(() => {
   const c = projectCounts()
   const parts = [
-    `${c.shipped} live`,
+    `${c.shipped} shipped`,
     `${c.building} in progress`,
     `${c.local} local`
   ]
@@ -88,7 +90,7 @@ function stack(p) {
       <div>
         <div class="eyebrow">Projects</div>
         <h1>Shipped, building, and running local.</h1>
-        <p class="sub">Deployed apps you can open today, systems still in active development, and local builds that run on the machine they were made for.</p>
+        <p class="sub">Projects I’ve shipped, systems still in active development, and local builds that run on the machine they were made for.</p>
         <p class="count-line">
           <span class="count-pill is-shipped">{{ summary.text }}</span>
           <span class="count-total">{{ summary.total }} projects total</span>
@@ -128,7 +130,11 @@ function stack(p) {
           <option value="offline">Offline-first</option>
         </select>
       </label>
-      <span class="filter-result"><i class="fa-solid fa-grid-2"></i> Showing {{ featured.length + regular.length + (localOpen ? local.length : 0) }} visible</span>
+      <span class="filter-result" role="status" aria-live="polite">
+        <i class="fa-solid fa-grid-2" aria-hidden="true"></i>
+        Showing {{ visibleCount }} of {{ matchingCount }} matching
+        <template v-if="local.length && !localOpen"> · {{ local.length }} local hidden</template>
+      </span>
     </div>
 
     <template v-if="featured.length">
