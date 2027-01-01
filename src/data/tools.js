@@ -5,7 +5,7 @@
  */
 export const toolGroups = [
   {
-    name: 'Frontend',
+    name: 'Web development',
     items: [
       { icon: 'fa-brands fa-html5', label: 'HTML' },
       { icon: 'fa-brands fa-css3-alt', label: 'CSS' },
@@ -17,14 +17,14 @@ export const toolGroups = [
     ]
   },
   {
-    name: 'Mobile',
+    name: 'Mobile development',
     items: [
       { icon: 'fa-solid fa-mobile-screen-button', label: 'React Native' },
       { icon: 'fa-solid fa-rocket', label: 'Expo' }
     ]
   },
   {
-    name: 'Backend',
+    name: 'Backend & APIs',
     items: [
       { icon: 'fa-brands fa-node-js', label: 'Node.js' },
       { icon: 'fa-brands fa-php', label: 'PHP' },
@@ -43,7 +43,7 @@ export const toolGroups = [
     ]
   },
   {
-    name: 'Tools',
+    name: 'Deployment & tools',
     items: [
       { icon: 'fa-brands fa-github', label: 'GitHub' },
       { icon: 'fa-solid fa-caret-up', label: 'Vercel' },
