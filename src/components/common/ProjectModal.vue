@@ -173,8 +173,16 @@ const caseStudySections = computed(() => {
             <a v-if="state.project?.code" :href="state.project.code" target="_blank" rel="noopener noreferrer" class="modal-cta modal-cta--ghost">
               Code <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
+            <RouterLink
+              v-if="state.project?.id"
+              :to="{ name: 'project-detail', params: { id: state.project.id } }"
+              class="modal-cta modal-cta--ghost"
+              @click="close"
+            >
+              Full case study <i class="fa-solid fa-arrow-right"></i>
+            </RouterLink>
             <span v-if="!state.project?.live && !state.project?.code" class="form-note">
-              Happy to walk through the code on request.
+              Public links aren’t available for this project.
             </span>
           </div>
         </div>

@@ -50,6 +50,17 @@ function select(page) {
     <div class="mobile-actions">
       <ThemeToggle />
 
+      <button
+        v-if="isMobile"
+        type="button"
+        class="menu-toggle cmdk-mobile-trigger"
+        aria-label="Open search and actions"
+        aria-haspopup="dialog"
+        @click="openCmdk"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+
       <button class="menu-toggle" aria-label="Toggle menu" :aria-expanded="isMobileNavOpen" @click="isMobileNavOpen = !isMobileNavOpen">
         <i class="fa-solid fa-bars"></i>
       </button>
@@ -75,10 +86,10 @@ function select(page) {
       </button>
     </nav>
 
-    <div class="cmdk-trigger" @click="openCmdk">
+    <button type="button" class="cmdk-trigger" aria-haspopup="dialog" @click="openCmdk">
       <span><i class="fa-solid fa-magnifying-glass"></i>&nbsp; Jump to…</span>
       <kbd>{{ modShortcut() }}</kbd>
-    </div>
+    </button>
 
     <div class="sidebar-foot">© 2026 John Mark Luste</div>
   </aside>

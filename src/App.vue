@@ -31,6 +31,10 @@ const pageMeta = {
     title: 'Projects — John Mark Luste',
     description: 'Explore shipped, in-progress, and local projects by John Mark Luste.'
   },
+  'project-detail': {
+    title: 'Project case study — John Mark Luste',
+    description: 'Read about the challenges, design, technology, and outcomes behind a project by John Mark Luste.'
+  },
   contact: {
     title: 'Contact — John Mark Luste',
     description: 'Get in touch with John Mark Luste for web, system, and offline-first application work.'
@@ -38,6 +42,7 @@ const pageMeta = {
 }
 
 function updateMeta(name = route.name || 'home') {
+  if (name === 'project-detail') return
   const meta = pageMeta[name] || pageMeta.home
   document.title = meta.title
   let description = document.querySelector('meta[name="description"]')

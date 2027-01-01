@@ -64,7 +64,7 @@ function openProject() {
       <span class="pcard-meta">
         {{ project.role || 'Solo' }}<template v-if="project.year"> · {{ project.year }}</template>
       </span>
-      <span class="pcard-actions" v-if="project.live || project.code">
+      <span class="pcard-actions">
         <a
           v-if="project.live"
           :href="project.live"
@@ -83,6 +83,12 @@ function openProject() {
         >
           Code <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>
+        <router-link
+          :to="{ name: 'project-detail', params: { id: project.id } }"
+          @click.stop
+        >
+          Case study <i class="fa-solid fa-arrow-right"></i>
+        </router-link>
       </span>
     </div>
 
