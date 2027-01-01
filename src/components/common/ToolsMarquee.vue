@@ -2,26 +2,39 @@
 import { computed } from 'vue'
 import { toolGroups } from '../../data/tools'
 
-// Each group is its own track; the list is duplicated so the -50% loop is seamless
 const tracks = computed(() =>
   toolGroups.map((group) => ({
-    name: group.name,
+    ...group,
     items: [...group.items, ...group.items]
   }))
 )
 </script>
 
 <template>
-  <div class="tools-strip">
-    <div v-for="track in tracks" :key="track.name" class="tools-row">
-      <div class="label"><b>{{ track.name }}</b></div>
-      <div class="tool-track-mask">
-        <div class="tool-track">
-          <div v-for="(tool, i) in track.items" :key="tool.label + i" class="tool-pill">
-            <i :class="tool.icon"></i> {{ tool.label }}
+  <section class="skills-section" aria-labelledby="skills-title">
+    <div class="skills-heading">
+      <div>
+        <span class="eyebrow">The toolkit</span>
+        <h2 id="skills-title">Tools for ideas that work anywhere.</h2>
+      </div>
+      <p>From thoughtful interfaces to reliable offline data and deployment.</p>
+    </div>
+    <div class="skills-carousel" aria-label="Technology categories">
+      <div v-for="track in tracks" :key="track.name" class="skills-track-row">
+        <h3 class="skills-track-label">{{ track.name }}</h3>
+        <div class="tool-track-mask">
+          <div class="tool-track">
+            <span
+              v-for="(item, index) in track.items"
+              :key="`${item.label}-${index}`"
+              class="tool-pill"
+              :aria-hidden="index >= track.items.length / 2 ? 'true' : undefined"
+            >
+              <i :class="item.icon" aria-hidden="true"></i>{{ item.label }}
+            </span>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
