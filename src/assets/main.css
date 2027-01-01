@@ -4,13 +4,14 @@
   --card-2: #EEF3FC;
   --ink: #101B32;
   --muted: #63718A;
-  --muted-2: #8491A6;
+  --muted-2: #63718A;
   --line: #E1E9F5;
   --orange: #0DBF9B;
   --orange-soft: #DDF8F1;
+  --accent-text: #06745F;
   --body-copy: #35445D;
-  --success: #078A70;
-  --success-solid: #0A9B7F;
+  --success: #06745F;
+  --success-solid: #06745F;
   --cta-text: #101B32;
   --grid-line: rgba(16, 27, 50, .08);
   --radius: 20px;
@@ -39,6 +40,7 @@ body,
   --line: #263B5B;
   --orange: #39D9B3;
   --orange-soft: #173D3B;
+  --accent-text: #56DDB8;
   --body-copy: #D4E1F4;
   --success: #56DDB8;
   --success-solid: #168D77;
@@ -5863,4 +5865,57 @@ section[id]::after {
     padding: 22px 18px;
     border-radius: 20px;
   }
+}
+
+/* Keep mint accents readable as foreground text on the light surfaces. */
+#app .eyebrow,
+#app .b-eyebrow,
+#app .b-card .b-eyebrow,
+#app .tip-pill i,
+#app .now-list span,
+#app .timeline-mark,
+#app .status-pill--building,
+#app .filter-result i,
+#app .empty-note > i,
+#app .contact-proof i,
+#app .contact-list i,
+#app .social-grid a i,
+#app .cred-row:hover,
+#app .tool-pill i,
+#app .stat-item:hover b,
+#app .stat-link,
+#app .tech-chip i,
+#app .pcard-actions a,
+#app .pcard-status.is-building,
+#app .b-card.clickable:hover .open-hint,
+#app .cmdk-item i,
+#app .modal-close:hover,
+#app .resume-modal-close:hover,
+#app .about-illus,
+#app .mock-stack i,
+#app .cred-badge,
+#app .credential-icon,
+#app .credential-item span,
+#app .modal-status.is-building,
+#app .modal-role,
+#app .modal-case-study-section h4,
+#app .hero-code em,
+#app .hero-code strong,
+#app .hero-laptop-top,
+#app .form-note i {
+  color: var(--accent-text);
+}
+
+#app .resume-cta {
+  color: var(--accent-text);
+}
+
+#app .resume-cta:hover {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+#app .avatar-initials {
+  background: var(--ink);
+  color: var(--orange);
 }
