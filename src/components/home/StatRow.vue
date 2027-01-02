@@ -5,7 +5,7 @@ import { useNavigation } from '../../composables/useNavigation'
 
 const { goTo } = useNavigation()
 
-const items = stats.map((s) => ({
+const items = stats.slice(0, 3).map((s) => ({
   ...s,
   note: s.note || '',
   ...useCounter(s.count, { decimals: s.decimals || 0, divide: s.divide || 1, suffix: s.suffix || '' })
