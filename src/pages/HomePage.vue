@@ -12,7 +12,6 @@ import { services } from '../data/services'
 import { CONTACT_AVAILABILITY } from '../data/contact'
 import { projects } from '../data/projects'
 import { featuredProjects } from '../data/featuredProjects'
-import profileImage from '../assets/images/profile_pixel.webp'
 
 const { open } = useProjectModal()
 const { goTo } = useNavigation()
@@ -40,6 +39,24 @@ function openFeatured(p) {
   <section id="home">
     <HeroSection />
 
+    <section class="about-overview" aria-labelledby="about-overview-title">
+      <div class="about-overview-copy">
+        <div class="eyebrow">01 — About</div>
+        <h2 id="about-overview-title">Useful software, made with care.</h2>
+        <p>I’m a Web &amp; System Developer focused on offline-first apps, system design, and custom solutions. I take projects from understanding the requirements through building and refining the experience.</p>
+      </div>
+      <dl class="about-overview-facts">
+        <div>
+          <dt>Focus</dt>
+          <dd>Offline-first applications</dd>
+        </div>
+        <div>
+          <dt>Available for</dt>
+          <dd>{{ CONTACT_AVAILABILITY }}</dd>
+        </div>
+      </dl>
+    </section>
+
     <div class="bento bento-home">
       <BentoCard area="projects" icon="fa-solid fa-diagram-project" eyebrow="Projects" :reveal-index="0">
         <h3>Real apps, working offline.</h3>
@@ -63,18 +80,6 @@ function openFeatured(p) {
           <button type="button" class="stat-link" @click="goTo('work')">
             View all projects <i class="fa-solid fa-arrow-right"></i>
           </button>
-        </div>
-      </BentoCard>
-
-      <BentoCard area="about" icon="fa-solid fa-user" eyebrow="About" :reveal-index="1">
-        <h3>Who I am and how I work.</h3>
-        <p>Web &amp; System Developer, 3 years in. Offline-first apps, system design, and client customizations.</p>
-        <div class="about-photo">
-          <img :src="profileImage" alt="John Mark Luste, pixel portrait" loading="lazy">
-          <div class="about-photo-meta">
-            <b>John Mark Luste</b>
-            <span>@johnmarkdev</span>
-          </div>
         </div>
       </BentoCard>
 
