@@ -39,7 +39,7 @@ function select(page) {
 
 <template>
   <aside class="sidebar">
-    <div v-if="!isMobile" class="avatar">
+    <div v-if="!isMobile" class="avatar avatar--profile">
       <img class="avatar-img" :src="profileImage" alt="John Mark Luste">
     </div>
     <div v-else class="avatar avatar-initials">{{ avatarInitials }}</div>
